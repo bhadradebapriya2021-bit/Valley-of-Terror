@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: valley-of-terror-multiplayer
+    runtime: node
+    plan: free
+    buildCommand: mkdir -p .valley && tar -xzf valley-server.tar.gz -C .valley && node --check .valley/serve.cjs
+    startCommand: node .valley/serve.cjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: VALLEY_ONLINE_ONLY
+        value: "1"
