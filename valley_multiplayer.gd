@@ -1,9 +1,9 @@
 class_name ValleyMultiplayer
 extends Node
-## HTTPS client for the Valley of Terror room API. Add this node to a scene
-## and set server_url to the public HTTPS origin shown in Render.
+## HTTPS client for the Valley of Terror room API. Add this node to a scene.
+## Override server_url in the Inspector to use a different deployment.
 
-@export var server_url: String
+@export var server_url: String = "https://valley-of-terror.onrender.com"
 
 var room: Dictionary = {}
 var _token := ""
@@ -59,10 +59,11 @@ func _open_room(path: String, payload: Dictionary) -> Dictionary:
 	if not _token.is_empty():
 		return {"ok": false, "error": "Leave the current room first."}
 	var result := await _request(path, HTTPClient.METHOD_POST, payload)
-	if result.ok:
-		room = result.data.room
-		_token = result.data.token
-	return result
+	if not result.ok:
+		return result
+	room = result.data.room
+	_token = result.data.token
+	return {"ok": true, "status": result.status, "data": {"room": room}}
 
 
 func _request(path: String, method: int, payload: Dictionary, timeout: float = 12.0) -> Dictionary:
