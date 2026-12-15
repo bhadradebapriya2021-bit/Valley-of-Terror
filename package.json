@@ -1,1 +1,1 @@
-{"name":"valley-of-terror-server","version":"1.0.0","private":true,"engines":{"node":"24.x"}}
+{"engines":{"node":"24.x"},"private":true,"version":"1.4.9","name":"valley-of-terror-server"}
